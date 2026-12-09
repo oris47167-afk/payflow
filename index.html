@@ -1,1 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayFlow - Smart Payments</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172554;
+}
+header {
+  background: #123c8c;
+  color: white;
+  padding: 25px;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #0001;
+}
+.balance {
+  font-size: 30px;
+  font-weight: bold;
+}
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 16px;
+}
+input {
+  width: 95%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
 
+<header>
+<h1>PayFlow</h1>
+<p>Smart payments. Simple business.</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Available Balance</h3>
+<div class="balance">K 0.00</div>
+<p>Your PayFlow dashboard</p>
+</div>
+
+<div class="card">
+<h3>Send Payment</h3>
+<input id="name" placeholder="Recipient name">
+<input id="amount" type="number" placeholder="Amount (PGK)">
+<button onclick="sendPayment()">Send Payment</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h3>Recent Transactions</h3>
+<div id="transactions">No transactions yet.</div>
+</div>
+
+</div>
+
+<script>
+function sendPayment() {
+  let name = document.getElementById("name").value;
+  let amount = document.getElementById("amount").value;
+  let message = document.getElementById("message");
+
+  if (!name || !amount || Number(amount) <= 0) {
+    message.innerText = "Enter a name and valid amount.";
+    return;
+  }
+
+  document.getElementById("transactions").innerHTML =
+    "Demo payment: K " + Number(amount).toFixed(2) +
+    " to " + name;
+
+  message.innerText = "Demo transaction recorded!";
+}
+</script>
+
+</body>
+</html>
